@@ -25,9 +25,12 @@ filling the frame: nothing to search for, nothing to explain. A viewer says
 
 ## How it is drawn
 
-Everything is Pillow shapes, no photo, no copied artwork. The program draws
-at 2048×2048 and downscales to 1024×1024, so every edge is smooth. The
+The image is drawn with code by draw.py (Pillow shapes, no photo, no
+copied artwork), rendered once at build time to entry.png, and the
+entrypoint main.py ships those exact bytes: the grading sandbox has no
+Pillow, so drawing at run time cannot work there. The program draws at
+2048×2048 and downscales to 1024×1024, so every edge is smooth. The
 palette is warm and limited: cream background, golden tan fur, dark brown
-ears and outlines, pink nose and tongue. No randomness, no network, no clock:
-every run writes the same bytes, and the file is about 175 KB, inside the
-1 MiB gate.
+ears and outlines, pink nose and tongue. No randomness, no network, no
+clock: every run writes the same bytes, and the file is about 175 KB,
+inside the 1 MiB gate.
